@@ -2,10 +2,8 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "types": [],
     "outDir": "./out-tsc/spec",
-    "types": [
-      "jasmine"
-    ]
   },
   "files": [
     "src/test.ts",

@@ -1,0 +1,79 @@
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>User Dashboard</h1>
+    <div class="header-actions">
+      <!-- Bonus: Search/Filter input -->
+      <input
+        type="text"
+        class="filter-input"
+        placeholder="Search users..."
+        [(ngModel)]="filterText"
+      />
+      <button id="addUserBtn" (click)="openForm()">+ Add User</button>
+    </div>
+  </div>
+
+  <!-- CONTENT LAYOUT -->
+  <div class="content-layout">
+
+    <!-- TABLE SECTION -->
+    <div class="table-section">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of filteredUsers; let i = index" class="table-row">
+              <td class="row-num">{{ i + 1 }}</td>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <span class="role-badge" [ngClass]="'role-' + user.role.toLowerCase()">
+                  {{ user.role }}
+                </span>
+              </td>
+            </tr>
+            <tr *ngIf="filteredUsers.length === 0">
+              <td colspan="4" class="empty">
+                <div class="empty-state">
+                  <span class="empty-icon">👥</span>
+                  <p *ngIf="users.length === 0">No users yet. Click "+ Add User" to get started.</p>
+                  <p *ngIf="users.length > 0">No users match your search.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- User count indicator -->
+      <div class="table-footer" *ngIf="users.length > 0">
+        Showing {{ filteredUsers.length }} of {{ users.length }} users
+      </div>
+    </div>
+
+    <!-- CHART SECTION (Canvas for Chart.js — lazily loaded) -->
+    <div class="chart-section">
+      <div class="chart-container">
+        <canvas #roleChart></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL: User Form (conditionally rendered) -->
+  <app-user-form
+    *ngIf="isModalOpen"
+    (userAdded)="onUserAdded($event)"
+    (close)="closeForm()"
+  ></app-user-form>
+
+</div>

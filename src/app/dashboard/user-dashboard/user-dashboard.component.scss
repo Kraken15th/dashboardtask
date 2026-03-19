@@ -1,0 +1,259 @@
+/* =====================================
+   Dashboard Container
+   ===================================== */
+.dashboard {
+  padding: 32px;
+  font-family: Arial, sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: #f5f6fa;
+}
+
+/* =====================================
+   Header
+   ===================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.header h1 {
+  color: #383838;
+  font-size: 26px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-input {
+  height: 48px;
+  padding: 0 16px;
+  font-size: 14px;
+  border: 1.5px solid #d0d0d0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #383838;
+  width: 220px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-input:focus {
+  border-color: #1c4980;
+  box-shadow: 0 0 0 3px rgba(28, 73, 128, 0.1);
+}
+
+.filter-input::placeholder {
+  color: #999;
+}
+
+button {
+  height: 48px;
+  padding: 0 24px;
+  background-color: #1c4980;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+button:hover {
+  background-color: #163d6b;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* =====================================
+   Content Layout (Table + Chart side by side)
+   ===================================== */
+.content-layout {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.table-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.chart-section {
+  width: 340px;
+  flex-shrink: 0;
+}
+
+/* =====================================
+   Table
+   ===================================== */
+.table-container {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+th {
+  background-color: #1c4980;
+  color: #ffffff;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 14px 16px;
+  color: #383838;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.table-row {
+  transition: background-color 0.15s;
+}
+
+.table-row:hover {
+  background-color: #f0f4f8;
+}
+
+.table-row:last-child td {
+  border-bottom: none;
+}
+
+.row-num {
+  color: #999;
+  font-size: 13px;
+  width: 40px;
+}
+
+/* =====================================
+   Role Badges
+   ===================================== */
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.role-admin {
+  background-color: rgba(28, 73, 128, 0.12);
+  color: #1c4980;
+}
+
+.role-editor {
+  background-color: rgba(46, 125, 50, 0.12);
+  color: #2e7d32;
+}
+
+.role-viewer {
+  background-color: rgba(230, 81, 0, 0.12);
+  color: #e65100;
+}
+
+/* =====================================
+   Empty State
+   ===================================== */
+.empty {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-icon {
+  font-size: 40px;
+  opacity: 0.6;
+}
+
+.empty-state p {
+  color: #999;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* =====================================
+   Table Footer
+   ===================================== */
+.table-footer {
+  padding: 10px 16px;
+  background-color: #ffffff;
+  color: #999;
+  font-size: 12px;
+  text-align: right;
+  border-top: 1px solid #eee;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* =====================================
+   Chart
+   ===================================== */
+.chart-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* =====================================
+   Responsive
+   ===================================== */
+@media screen and (max-width: 768px) {
+  .dashboard {
+    padding: 16px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .filter-input {
+    flex: 1;
+  }
+
+  .content-layout {
+    flex-direction: column;
+  }
+
+  .chart-section {
+    width: 100%;
+  }
+}

@@ -1,0 +1,73 @@
+<!-- Modal Overlay — clicking the backdrop closes the modal -->
+<div class="modal-overlay" (click)="onCancel()">
+
+  <!-- Modal Content — stopPropagation prevents closing when clicking inside -->
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h2>Add New User</h2>
+      <button class="close-btn" (click)="onCancel()" aria-label="Close modal">&times;</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #userForm="ngForm" novalidate>
+
+      <!-- Name Field -->
+      <div class="form-group">
+        <label for="userName">Name <span class="required">*</span></label>
+        <input
+          type="text"
+          id="userName"
+          name="name"
+          [(ngModel)]="name"
+          placeholder="Enter full name"
+          required
+          #nameField="ngModel"
+        />
+        <div class="error" *ngIf="(nameField.touched || submitted) && !name.trim()">
+          Name is required.
+        </div>
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="userEmail">Email <span class="required">*</span></label>
+        <input
+          type="email"
+          id="userEmail"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter email address"
+          required
+          #emailField="ngModel"
+        />
+        <div class="error" *ngIf="(emailField.touched || submitted) && !email.trim()">
+          Email is required.
+        </div>
+        <div class="error" *ngIf="(emailField.touched || submitted) && email.trim() && !isEmailValid">
+          Please enter a valid email address.
+        </div>
+      </div>
+
+      <!-- Role Dropdown -->
+      <div class="form-group">
+        <label for="userRole">Role <span class="required">*</span></label>
+        <select
+          id="userRole"
+          name="role"
+          [(ngModel)]="role"
+          required
+        >
+          <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+        </select>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="onCancel()">Cancel</button>
+        <button type="submit" class="btn-submit">Add User</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
